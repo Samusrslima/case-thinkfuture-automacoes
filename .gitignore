@@ -1,0 +1,8 @@
+# Material do processo seletivo: o e-mail da recrutadora traz aviso de confidencialidade.
+# O avaliador já tem o enunciado e o kit.
+kit_case_desenvolvedor/
+ThinkFuture - Processo Seletivo*.docx
+ThinkFuture - Processo Seletivo*.zip
+
+# Configuração pessoal do Claude Code
+.claude/settings.local.json

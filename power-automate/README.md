@@ -1,11 +1,11 @@
 # Fluxo no Power Automate
 
-O protótipo do case: um cloud flow de 68 ações que rodou num tenant Microsoft 365 com os dois e-mails do kit.
+O protótipo do case: um cloud flow de 69 ações que rodou num tenant Microsoft 365 com os dois e-mails do kit.
 Usa só conectores padrão: Office 365 Outlook e OneDrive for Business. O escritório já trabalha nesse ambiente,
 por isso a escolha.
 
 - **Fluxo exportado:** [`subsidios-links-crm.zip`](subsidios-links-crm.zip)
-- **Vídeo:** [`video-fluxo-funcionando.mp4`](evidencias/video-fluxo-funcionando.mp4), 1 min 12 s, sem áudio: do envio do e-mail aos arquivos na pasta
+- **Vídeo:** [`video-fluxo-funcionando.mp4`](evidencias/video-fluxo-funcionando.mp4), 1 min 6 s, sem áudio: do envio do e-mail aos arquivos na pasta
 - **Prints:** [`evidencias/`](evidencias/)
 
 ## Por que o protótipo é assim
@@ -55,8 +55,8 @@ do tenant com os e-mails do kit, e tudo passou. No primeiro envio real, o assunt
 
 **O que a revisão de segurança mostrou:** um anexo com o link em outro formato sumia do resumo, com a execução verde: o link
 expiraria sem ninguém saber. Agora ele sai como suspeito, para conferência. Corrigi também duas mensagens de erro que
-prometiam o que o fluxo não faz. O teste do sexto anexo é posterior a essa correção; os demais são anteriores e, na
-versão corrigida, foram repetidos só em simulação, com os mesmos resultados.
+prometiam o que o fluxo não faz. O teste do sexto anexo é posterior a essa correção; os demais foram feitos antes e
+repetidos no tenant na versão corrigida, já com o resumo no visual novo, com os mesmos resultados.
 
 ## Como importar (opcional)
 

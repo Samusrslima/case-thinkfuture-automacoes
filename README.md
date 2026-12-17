@@ -11,7 +11,7 @@ para rodar só com conectores padrão; a versão final usa caixa compartilhada e
 
 | O que o case pede | Onde está |
 |---|---|
-| Protótipo: fluxo exportado, vídeo, prints e README | [`power-automate/`](power-automate/): cloud flow de 68 ações, rodado num tenant M365 com os e-mails do kit ([vídeo de 1 min](power-automate/evidencias/video-fluxo-funcionando.mp4)) |
+| Protótipo: fluxo exportado, vídeo, prints e README | [`power-automate/`](power-automate/): cloud flow de 69 ações, rodado num tenant M365 com os e-mails do kit ([vídeo de 1 min](power-automate/evidencias/video-fluxo-funcionando.mp4)) |
 | Página para o time de desenvolvimento: requisitos, limitações, dependências e onde não automatizaria | [`entrega/pagina-tecnica.docx`](entrega/pagina-tecnica.docx), seções 2 a 5 |
 | Elementos obrigatórios: perguntas, o que descartei, maior risco e como conferi | Página técnica, seções 6 a 9; perguntas e premissas em detalhe em [`analise/premissas-e-perguntas.md`](analise/premissas-e-perguntas.md) |
 | Prompts de IA e as cinco linhas sobre onde ajudou e onde discordei | [`prompts/registro.md`](prompts/registro.md); as cinco linhas estão na seção 10 da página e na [seção 4 do registro](prompts/registro.md#4-onde-a-ia-ajudou-e-onde-discordei-dela) |
@@ -48,6 +48,23 @@ Dois erros apareceram e foram corrigidos:
 OneDrive, como o enunciado sugere. Os três são os primeiros testes da versão final.
 
 Os detalhes e os prints estão em [`power-automate/README.md`](power-automate/README.md#o-que-foi-testado-no-tenant).
+
+## Sugestão de melhoria: integração com o CRM do cliente
+
+Hoje a informação faz um caminho longo: CRM do cliente → e-mail → anexo HTML → link → ZIP. Cada etapa pode falhar: o
+advogado esquece de encaminhar, o link expira, o domínio é falso, o assunto vem sem o número do processo.
+
+Uma evolução seria integrar direto com o CRM do cliente. Um evento no CRM, como "subsídios compartilhados para o processo
+X", dispara o fluxo, por webhook ou, se o CRM não tiver, por consulta periódica à API. Os dados chegam padronizados, com o
+número do processo e a lista de arquivos.
+
+- **Deixa de existir:** o encaminhamento pelo advogado, a leitura dos anexos HTML, o risco de link falso e o caso sem número
+  do processo.
+- **Continua:** as checagens do ZIP, a lista de controle contra duplicados e os alertas para a TI, porque os arquivos ainda
+  vêm de fora.
+- **Depende do cliente:** o CRM é dele. A TI do cliente precisa liberar a API ou o webhook e um usuário de integração que só
+  leia o que foi compartilhado, com acordo formal (LGPD). Seria uma integração por cliente, começando pelos de maior volume;
+  o fluxo por e-mail continua para os demais.
 
 ## Uso de IA
 
